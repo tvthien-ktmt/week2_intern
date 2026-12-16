@@ -1,0 +1,124 @@
+
+Discarded input sections
+
+ .group         0x0000000000000000        0xc /tmp/ccWpPcYV.o
+ .group         0x0000000000000000        0xc /tmp/ccWpPcYV.o
+ .comment       0x0000000000000000       0x10 /tmp/ccWpPcYV.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x0000000080000000 0x0000000008000000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000080000000                . = ORIGIN (RAM)
+
+.text           0x0000000080000000      0x17c
+                0x0000000080000000                . = ALIGN (0x4)
+ *(.text.init)
+ .text.init     0x0000000080000000       0x38 /tmp/cczGNHwi.o
+                0x0000000080000000                _start
+ *(.text .text.*)
+ .text          0x0000000080000038        0x0 /tmp/cczGNHwi.o
+ .text          0x0000000080000038        0x8 /tmp/ccGfgcV0.o
+                0x0000000080000038                asm_add
+ .text          0x0000000080000040      0x13c /tmp/ccWpPcYV.o
+                0x0000000080000078                main
+
+.rela.dyn       0x0000000080000180        0x0
+ .rela.text.init
+                0x0000000080000180        0x0 /tmp/cczGNHwi.o
+
+.rodata         0x000000008000017c        0x4
+                0x0000000080000180                . = ALIGN (0x8)
+ *fill*         0x000000008000017c        0x4 
+ *(.rodata .rodata.*)
+
+.tohost         0x0000000080000180       0x10
+                0x0000000080000180                . = ALIGN (0x8)
+ *(.tohost)
+ .tohost        0x0000000080000180       0x10 /tmp/ccWpPcYV.o
+                0x0000000080000180                tohost
+                0x0000000080000188                fromhost
+
+.data           0x0000000080000190        0x0
+                0x0000000080000190                . = ALIGN (0x8)
+ *(.data .data.*)
+ .data          0x0000000080000190        0x0 /tmp/cczGNHwi.o
+ .data          0x0000000080000190        0x0 /tmp/ccGfgcV0.o
+ .data          0x0000000080000190        0x0 /tmp/ccWpPcYV.o
+ *(.sdata .sdata.*)
+
+.bss            0x0000000080000190       0x10
+                0x0000000080000190                . = ALIGN (0x8)
+                0x0000000080000190                __bss_start = .
+ *(.bss .bss.*)
+ .bss           0x0000000080000190        0x0 /tmp/cczGNHwi.o
+ .bss           0x0000000080000190        0x0 /tmp/ccGfgcV0.o
+ .bss           0x0000000080000190       0x10 /tmp/ccWpPcYV.o
+                0x0000000080000190                test_pass
+                0x0000000080000194                test_fail
+                0x0000000080000198                test_asm_result
+ *(.sbss .sbss.*)
+ *(COMMON)
+                0x00000000800001a0                __bss_end = .
+                0x00000000800001a0                . = ALIGN (0x10)
+                0x0000000088000000                __stack_top = (ORIGIN (RAM) + LENGTH (RAM))
+
+/DISCARD/
+ *(.comment)
+ *(.eh_frame*)
+ *(.note*)
+LOAD /tmp/cczGNHwi.o
+LOAD /tmp/ccGfgcV0.o
+LOAD /tmp/ccWpPcYV.o
+OUTPUT(build/rv64i/demo.elf elf64-littleriscv)
+
+.riscv.attributes
+                0x0000000000000000       0x1c
+ .riscv.attributes
+                0x0000000000000000       0x1a /tmp/cczGNHwi.o
+ .riscv.attributes
+                0x000000000000001a       0x1a /tmp/ccGfgcV0.o
+ .riscv.attributes
+                0x0000000000000034       0x1c /tmp/ccWpPcYV.o
+
+.debug_line     0x0000000000000000      0x217
+ .debug_line    0x0000000000000000       0x74 /tmp/cczGNHwi.o
+ .debug_line    0x0000000000000074       0x46 /tmp/ccGfgcV0.o
+ .debug_line    0x00000000000000ba      0x15d /tmp/ccWpPcYV.o
+
+.debug_info     0x0000000000000000      0x1e2
+ .debug_info    0x0000000000000000       0x2e /tmp/cczGNHwi.o
+ .debug_info    0x000000000000002e       0x2e /tmp/ccGfgcV0.o
+ .debug_info    0x000000000000005c      0x186 /tmp/ccWpPcYV.o
+
+.debug_abbrev   0x0000000000000000      0x100
+ .debug_abbrev  0x0000000000000000       0x14 /tmp/cczGNHwi.o
+ .debug_abbrev  0x0000000000000014       0x14 /tmp/ccGfgcV0.o
+ .debug_abbrev  0x0000000000000028       0xd8 /tmp/ccWpPcYV.o
+
+.debug_aranges  0x0000000000000000       0x90
+ .debug_aranges
+                0x0000000000000000       0x30 /tmp/cczGNHwi.o
+ .debug_aranges
+                0x0000000000000030       0x30 /tmp/ccGfgcV0.o
+ .debug_aranges
+                0x0000000000000060       0x30 /tmp/ccWpPcYV.o
+
+.debug_str      0x0000000000000000     0x2d6e
+ .debug_str     0x0000000000000000       0x3b /tmp/cczGNHwi.o
+ .debug_str     0x000000000000003b        0xe /tmp/ccGfgcV0.o
+                                         0x3d (size before relaxing)
+ .debug_str     0x0000000000000049     0x2d25 /tmp/ccWpPcYV.o
+                                       0x2e8e (size before relaxing)
+
+.debug_macro    0x0000000000000000      0xa60
+ .debug_macro   0x0000000000000000       0x24 /tmp/ccWpPcYV.o
+ .debug_macro   0x0000000000000024      0x6ee /tmp/ccWpPcYV.o
+ .debug_macro   0x0000000000000712      0x34e /tmp/ccWpPcYV.o
+
+.debug_frame    0x0000000000000000       0x60
+ .debug_frame   0x0000000000000000       0x60 /tmp/ccWpPcYV.o
